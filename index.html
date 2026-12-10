@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e50920"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Билет">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" href="./icons/icon.svg"><link rel="stylesheet" href="./styles.css"><title>Билет — демо</title>
+</head><body><main id="app">
+<section id="cart-screen" class="screen">
+<header class="topbar"><span class="topbar-icon">×</span><h1>Корзина</h1><span class="wallet">▣</span></header>
+<article class="order-card"><div class="order-card__head"><span>ЗАКАЗ №1</span><span>Сумма: 65.00 ₽　⌄</span></div>
+<div class="order-card__body"><p class="eyebrow">ПРИГОРОДНЫЙ ПОЕЗД | СЗППК | ПАССАЖИРСКИЙ</p>
+<h2 class="route-small">ЯХТЕННАЯ — НОВАЯ ДЕРЕВНЯ</h2><p class="trip-date">04 декабря</p>
+<div class="progress"><div class="progress__item"><i></i><span>Забронирован</span></div><div class="progress__item"><i></i><span>Оплачен</span></div><div class="progress__item"><i></i><span>Оформлен</span></div></div>
+<button class="open-ticket" id="open-ticket">ОТКРЫТЬ БИЛЕТ</button></div></article>
+<p class="demo-note">ДЕМОНСТРАЦИОННЫЙ МАКЕТ · НЕ ЯВЛЯЕТСЯ БИЛЕТОМ</p></section>
+
+<section id="details-screen" class="screen is-hidden">
+<header class="topbar topbar--sticky"><button class="back-button" id="back-button">‹</button><h1>Детали заказа</h1></header>
+<div class="details-content">
+<div class="tabs-row"><span>МАРШРУТ / ПОЕЗД</span><span>ШТРИХ-КОД</span><span>ДЕЙСТВИЯ</span></div>
+<div class="order-summary"><div><p>Заказ № 140•••1034</p><p>Статус: Оплачен</p></div><strong>65.00 ₽</strong></div>
+<section class="route-card"><div class="route-card__blue"><div><strong>ЯХТЕННАЯ</strong><strong>НОВАЯ ДЕРЕВНЯ</strong></div><span class="heart">♡</span></div>
+<p class="eyebrow route-caption">Пригородный поезд | СЗППК | Пассажирский</p><h2 class="trip-date trip-date--details">04 декабря</h2></section>
+<section class="seat-section"><span class="muted-label">место</span><p>Без указания мест</p><strong>Возврату не подлежит</strong></section>
+<section class="barcode-section"><h2>Штрих-код</h2><p class="barcode-caption">Полный от Яхтенная до Новая Деревня</p>
+<button id="barcode-toggle" class="barcode-toggle" aria-label="Переключить штрихкод и информационную плашку">
+<div id="barcode-art" class="barcode-art"></div>
+<div id="ticket-panel" class="ticket-panel is-hidden">
+<div class="ticket-panel__cell"><span>ДАТА</span><strong id="system-date">--.--.--</strong></div>
+<div class="ticket-panel__cell"><span>ВРЕМЯ</span><strong id="system-time">--:--</strong></div>
+<div class="ticket-panel__cell"><span>ТИП БИЛЕТА</span><strong>Полный</strong></div></div></button>
+<div class="ticket-actions"><button class="button button--light" id="expand-button">РАЗВЕРНУТЬ</button><button class="button button--dark" id="nfc-button">ПРЕДЪЯВИТЬ ПО NFC</button></div></section>
+<section class="e-ticket"><span class="muted-label">электронный билет</span><p>2605 7444 8063 1</p></section>
+<section class="info-card direction-card"><p>Направление: В одну сторону</p><p>Вид билета: Полный</p></section>
+<button class="list-row single-row" data-action="Оповещение о прибытии">Оповещение о прибытии <span>›</span></button>
+<div class="info-card list-card"><button class="list-row" data-action="Оставить отзыв">Оставить отзыв <span>›</span></button><button class="list-row" data-action="Электронные чеки">Электронные чеки <span>›</span></button></div>
+<div class="info-card list-card"><button class="list-row" data-action="Скачать или поделиться">Скачать или поделиться</button><button class="list-row" data-action="Добавить в календарь">Добавить в календарь</button><button class="list-row" data-action="Перенести билет на другое устройство">Перенести билет на другое устройство</button></div>
+<p class="demo-footer">ДЕМО · ШТРИХКОД НЕ СКАНИРУЕТСЯ · NFC НЕ РЕАЛИЗОВАН</p>
+</div></section></main><div id="toast" class="toast" role="status"></div><script src="./app.js"></script></body></html>
