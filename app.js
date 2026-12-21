@@ -56,17 +56,20 @@ clock();
 setInterval(clock,15000);
 
 /* New three-digit middle segment every four-hour time window. */
-function updateOrderNumber(){
-  const bucket=Math.floor(Date.now()/(4*60*60*1000));
-  const key='ticket-demo-order-'+bucket;
-  let middle=localStorage.getItem(key);
-  if(!middle){
-    middle=String(Math.floor(100+Math.random()*900));
-    localStorage.setItem(key,middle);
+function updateOrderNumber() {
+  const bucket = Math.floor(Date.now() / (4 * 60 * 60 * 1000));
+  const key = 'ticket-demo-order-' + bucket;
+
+  let middle = localStorage.getItem(key);
+
+  if (!middle) {
+    middle = String(Math.floor(10000 + Math.random() * 90000));
+    localStorage.setItem(key, middle);
   }
-  // Keep the stable prefix and suffix while rotating the middle digits.
-  document.getElementById('order-number').textContent='140'+middle+'1034';
+
+  document.getElementById('order-number').textContent = '1401' + middle;
 }
+
 updateOrderNumber();
 
 document.getElementById('barcode-toggle').onclick=()=>{
