@@ -67,9 +67,14 @@ function updateOrderNumber() {
     localStorage.setItem(key, randomPart);
   }
 
-  const orderNumber = '1401' + randomPart;
+  const orderNumber = `1401${randomPart}`;
 
-  document.getElementById('order-number').textContent = orderNumber;
+  const element = document.getElementById('order-number');
+
+  element.textContent = orderNumber;
+  element.style.fontVariantNumeric = 'tabular-nums';
+
+  console.log('Номер заказа:', orderNumber, 'Количество цифр:', orderNumber.length);
 }
 
 updateOrderNumber();
