@@ -38,8 +38,11 @@ pattern.forEach(([barWidth,gap],i)=>{
 barcode.appendChild(barcodeSvg);
 
 function formattedDate(){
-  const d=new Date();
-  return new Intl.DateTimeFormat('ru-RU',{day:'2-digit',month:'2-digit',year:'2-digit'}).format(d);
+  const d = new Date();
+  return new Intl.DateTimeFormat('ru-RU', {
+    day: '2-digit',
+    month: 'long'
+  }).format(d);
 }
 function clock(){
   const d=new Date();
