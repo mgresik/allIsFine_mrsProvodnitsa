@@ -1,4 +1,4 @@
-const CACHE = 'ticket-concept-v4';
+const CACHE = 'ticket-concept-v6';
 
 const FILES = [
   './',

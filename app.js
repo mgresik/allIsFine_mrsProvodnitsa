@@ -60,14 +60,16 @@ function updateOrderNumber() {
   const bucket = Math.floor(Date.now() / (4 * 60 * 60 * 1000));
   const key = 'ticket-demo-order-' + bucket;
 
-  let middle = localStorage.getItem(key);
+  let randomPart = localStorage.getItem(key);
 
-  if (!middle) {
-    middle = String(Math.floor(10000 + Math.random() * 90000));
-    localStorage.setItem(key, middle);
+  if (!randomPart || !/^\d{5}$/.test(randomPart)) {
+    randomPart = String(Math.floor(10000 + Math.random() * 90000));
+    localStorage.setItem(key, randomPart);
   }
 
-  document.getElementById('order-number').textContent = '1401' + middle;
+  const orderNumber = '1401' + randomPart;
+
+  document.getElementById('order-number').textContent = orderNumber;
 }
 
 updateOrderNumber();
